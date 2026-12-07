@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MISSION SURVIE : LES 72 HEURES</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0F;--red:#E10600;--or:#FF6B00;--tx:#fff;--mut:#9aa0aa;--card:#15151d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font-family:'Roboto Mono',monospace;overflow:hidden}
+h1,h2{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;margin:0;font-weight:400}
+.slide{position:absolute;inset:0;padding:max(env(safe-area-inset-top,0px),16px) 20px 70px;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;overflow-y:auto;background:radial-gradient(ellipse at 50% 120%,#3a0500 0%,transparent 65%),var(--bg)}
+.slide.on{display:flex;animation:in .5s}
+@keyframes in{from{opacity:0;transform:scale(1.03)}}
+@keyframes blink{50%{opacity:.15}}@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 30px var(--red)}}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.t1{font-size:clamp(40px,9vw,92px);color:var(--red);text-shadow:0 0 25px rgba(225,6,0,.6);line-height:1}
+.t2{font-size:clamp(30px,5.5vw,56px);color:var(--or);line-height:1.05}
+.sub{color:var(--mut);font-size:clamp(14px,2vw,20px);max-width:760px}
+.big{font-size:clamp(15px,2.2vw,22px);max-width:760px;line-height:1.5}
+.btn{background:var(--red);color:#fff;border:0;border-radius:6px;font-family:'Bebas Neue',Impact,sans-serif;font-size:26px;letter-spacing:.08em;padding:12px 30px;cursor:pointer}
+.btn:hover{background:var(--or)}.btn[disabled]{opacity:.3;cursor:not-allowed}
+.pulse{animation:pulse 1.4s infinite}
+.sun{width:clamp(110px,22vw,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c0,#ff6b00 45%,#e10600 75%,transparent 76%);box-shadow:0 0 80px 25px rgba(255,80,0,.55);animation:pulse 3s infinite}
+.live{background:var(--red);padding:4px 12px;font-weight:700;border-radius:3px;animation:blink 1s infinite;letter-spacing:.15em}
+.map{width:min(640px,92%);height:auto}
+.map .land{fill:#1d1d28;stroke:#2c2c3a}.map circle{fill:var(--red);animation:blink 1.2s infinite}
+.res{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.res button{background:var(--card);border:1px solid #33333f;color:#fff;border-radius:10px;padding:12px 14px;font:inherit;font-size:15px;cursor:pointer;min-width:130px}
+.res button:hover{border-color:var(--or)}.res b{display:block;font-size:30px}
+.tk{position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:34px;background:var(--red);overflow:hidden;white-space:nowrap;display:flex;align-items:center;z-index:5;font-weight:700;font-size:14px}
+.tk span{display:inline-block;animation:scroll 22s linear infinite}
+.score{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:4;display:flex;flex-wrap:wrap;justify-content:flex-end;max-width:70%;gap:6px;font-size:12px}
+.score div{background:rgba(21,21,29,.92);border:1px solid #33333f;border-radius:6px;padding:4px 8px}.score b{color:var(--or)}
+.dots{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;z-index:4;font-size:12px;color:var(--mut)}
+.opts{text-align:left;display:grid;gap:6px;width:min(780px,100%)}
+.opt{font-size:14px;display:flex;gap:8px;align-items:baseline}.opt i{font-style:normal;color:var(--or);font-weight:700}
+.rows{display:grid;gap:8px;width:min(780px,100%)}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:8px;padding:8px 12px}
+.row .n{flex:1;text-align:left;font-weight:700;font-size:14px}
+.ab{width:56px;height:46px;border-radius:6px;border:2px solid var(--red);background:transparent;color:#fff;font-family:'Bebas Neue',Impact,sans-serif;font-size:28px;cursor:pointer}
+.ab:hover{background:rgba(225,6,0,.35)}.ab.sel{background:var(--red);animation:shake .3s}
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.mod.on{display:flex}
+.box{background:var(--card);border:2px solid var(--red);border-radius:12px;padding:22px;max-width:640px;width:100%;max-height:88%;overflow:auto;text-align:left;box-shadow:0 0 40px rgba(225,6,0,.4)}
+.box h2{color:var(--or);font-size:34px;margin-bottom:10px}
+.cq{border-left:4px solid var(--red);padding:6px 10px;margin:8px 0;font-size:14px}.cq b{color:var(--or)}
+.nm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:min(780px,100%)}.nm input{flex:1 1 150px;min-width:0;background:var(--card);border:2px solid var(--red);border-radius:6px;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:10px;text-align:center}.nm input:focus{outline:none;border-color:var(--or)}
+.ri{background:var(--bg);border:2px solid var(--red);border-radius:6px;color:#fff;font:inherit;font-size:15px;padding:8px}.ri.n{flex:1;min-width:0}
+#intro{position:fixed;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px;text-align:center;transition:background .8s}#intro.on{display:flex}
+#ic{display:flex;flex-direction:column;align-items:center;gap:18px}.cap{font-family:'Bebas Neue',Impact,sans-serif;font-size:clamp(24px,4.5vw,42px);letter-spacing:.14em;color:#fff;text-shadow:0 0 12px #000;animation:in .6s}
+.chars{display:flex;gap:26px;font-size:clamp(60px,14vw,120px);animation:in .6s}.chars span{display:flex;flex-direction:column;align-items:center;animation:bob 1.6s infinite}.chars span:nth-child(2){animation-delay:.4s}.chars small{font-size:14px;font-family:'Roboto Mono',monospace;margin-top:4px;color:#fff}
+.bub{background:#fff;color:#111;border-radius:16px;padding:14px 20px;max-width:560px;font-size:clamp(15px,2.4vw,22px);font-weight:700;animation:in .6s .5s both}.bub b{color:var(--red)}
+.dark .chars{filter:brightness(.35)}.sunb{font-size:clamp(70px,16vw,140px);animation:pulse 1s infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes flick{0%,100%{opacity:1}30%{opacity:.1}60%{opacity:.7}}
+#isk{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);font-size:16px;padding:6px 14px;background:rgba(0,0,0,.5);border:1px solid #fff}
+.win{font-size:clamp(34px,7vw,70px);color:#ffd24a;text-shadow:0 0 30px rgba(255,180,0,.6)}
+</style></head><body>
+<div class="dots" id="dots"></div>
+<div class="score" id="score"></div>
+
+<section class="slide on">
+ <div class="sun"></div>
+ <h1 class="t1">MISSION SURVIE<br>LES 72 HEURES</h1>
+ <p class="sub">Votre équipe survivra-t-elle ?</p>
+ <button class="btn pulse" onclick="intro()">COMMENCER</button>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" style="background:transparent;border:2px solid var(--or);font-size:18px;padding:8px 16px" onclick="location.hash='tel';location.reload()">📱 MODE TÉLÉPHONE (1 équipe)</button><button class="btn" style="background:transparent;border:2px solid #555;font-size:18px;padding:8px 16px" onclick="location.hash='';location.reload()">🖥️ MODE CLASSE (4 équipes)</button><button class="btn" style="background:transparent;border:2px solid var(--red);font-size:18px;padding:8px 16px" onclick="rk()">🏆 CLASSEMENT (équipes sur téléphone)</button></div>
+</section>
+
+<section class="slide">
+ <span class="live">● EN DIRECT · ALERTE</span>
+ <h2 class="t2">FLASH INFO</h2>
+ <svg class="map" viewBox="0 0 400 200"><g class="land"><path d="M40 40l70-10 40 20-10 40-40 20-30-20z"/><path d="M110 120l40 10 10 50-30 10-20-40z"/><path d="M190 40l60-10 20 30-30 30-30 40-30-20z"/><path d="M200 100l50 10 20 50-30 20-30-30z"/><path d="M260 40l90 5 30 30-40 30-60-10z"/><path d="M320 140l50 10-10 25-40-5z"/></g>
+ <circle cx="80" cy="55" r="4"/><circle cx="125" cy="150" r="4" style="animation-delay:.3s"/><circle cx="215" cy="60" r="4" style="animation-delay:.6s"/><circle cx="235" cy="130" r="4" style="animation-delay:.2s"/><circle cx="300" cy="65" r="4" style="animation-delay:.8s"/><circle cx="345" cy="150" r="4" style="animation-delay:.5s"/><circle cx="330" cy="85" r="4" style="animation-delay:.1s"/></svg>
+ <p class="big">Tempête solaire extrême.<br>Réseaux électriques détruits sur toute la planète.<br><b style="color:var(--or)">Plus d’électricité, d’internet ni de téléphone.</b></p>
+ <button class="btn" onclick="go(2)">SUITE</button>
+</section>
+
+<section class="slide">
+ <h2 class="t2">TENEZ 72 HEURES</h2>
+ <div class="res" id="res"></div>
+ <p class="sub">Chaque choix rapporte 0, 1 ou 2 points de survie.<br>Cliquez sur une ressource pour voir son rôle.</p>
+ <p class="t2" style="font-size:28px">✍️ NOMMEZ VOTRE ÉQUIPE</p><div class="nm" id="names"></div>
+ <button class="btn" onclick="go(3)">SUITE</button>
+</section>
+
+<section class="slide" id="s3"></section>
+<section class="slide" id="s4"></section>
+<section class="slide" id="s5"></section>
+
+<div class="tk"><span>🔴 PANNE MONDIALE – RESTEZ CALMES &nbsp;·&nbsp; TEMPÊTE SOLAIRE CLASSE X &nbsp;·&nbsp; AUCUN SIGNAL SATELLITE &nbsp;·&nbsp; ÉCONOMISEZ VOS RESSOURCES &nbsp;·&nbsp; 72 HEURES POUR TENIR</span></div>
+<div id="intro"><div class="cap" id="icap"></div><div id="ic"></div><button class="btn" id="isk" onclick="endIntro()">PASSER ›</button></div>
+<div class="mod" id="mod" onclick="if(event.target===this)closeM()"><div class="box" id="box"></div></div>
+
+<script>
+const $=s=>document.querySelector(s),S=document.querySelectorAll('.slide');
+const teams=[{n:'Équipe 1',p:0,c:[]},{n:'Équipe 2',p:0,c:[]},{n:'Équipe 3',p:0,c:[]},{n:'Équipe 4',p:0,c:[]}];
+if(location.hash==='#tel')teams.length=1;
+const RES=[['💧','12 L d’eau','Environ 4 L par jour pour le groupe.'],['🥫','Nourriture 3 jours','Des rations à répartir avec soin.'],['🩹','Trousse de secours','Pour soigner les blessures légères.'],['📻','Radio à manivelle','Seul lien possible avec l’extérieur.'],['🔦','Lampe','Les nuits sont totalement noires.']];
+const D=[
+{t:'DILEMME 1 · EAU ET NOURRITURE',q:'Les réserves sont limitées. Que faites-vous ?',o:[['Rationner strictement','Tout le monde tient, mais le moral baisse.',2],['Se servir librement','Plus d’eau au bout de 24 h.',0],['Chercher de l’eau en ville','Une source trouvée, mais d’autres groupes sont déjà là.',1]]},
+{t:'DILEMME 2 · LE BLESSÉ',q:'Un survivant est blessé. Plus aucune communication.',o:[['Envoyer un volontaire à pied','Il revient avec un médecin, après 10 h.',1],['Soigner sur place + radio à manivelle','Blessé stabilisé et un signal est capté.',2],['Attendre les secours','L’état s’aggrave, personne ne vient.',0]]},
+{t:'DERNIER DILEMME · JOUR 3',q:'Le groupe doit décider de son avenir.',o:[['Rester dans l’abri','Vous tenez, mais isolés.',1],['Marcher 40 km vers une zone de rassemblement','Épuisement et dangers en chemin.',0],['Rejoindre un groupe voisin et mutualiser','La coopération sauve tout le monde.',2]]}];
+const done=[false,false,false];let cur=0;
+function go(i){cur=i;S.forEach((s,k)=>s.classList.toggle('on',k===i));$('#dots').textContent='JOUR '+['0','0','0','1','2','3'][i]+' · '+(i+1)+'/6';$('#score').style.display=i>=3?'flex':'none';}
+function sc(){$('#score').innerHTML=teams.map(t=>`<div>${t.n} <b>${t.p}</b></div>`).join('')}
+$('#names').innerHTML=teams.map((t,i)=>`<input value="${t.n}" maxlength="20" aria-label="Nom de l’équipe ${i+1}" oninput="rn(${i},this.value)">`).join('');function rn(i,v){teams[i].n=v.trim()||'Équipe '+(i+1);sc();document.querySelectorAll('.tn'+i).forEach(e=>e.textContent=teams[i].n)}
+$('#res').innerHTML=RES.map((r,i)=>`<button onclick="info(${i})"><b>${r[0]}</b>${r[1]}</button>`).join('');
+function info(i){M(`<h2>${RES[i][0]} ${RES[i][1]}</h2><p>${RES[i][2]}</p><button class="btn" onclick="closeM()">OK</button>`)}
+function M(h){$('#box').innerHTML=h;$('#mod').classList.add('on')}function closeM(){$('#mod').classList.remove('on')}
+function build(d){
+ const x=D[d];$('#s'+(d+3)).innerHTML=`<h2 class="t2">${x.t}</h2><p class="big">${x.q}</p>
+ <div class="opts">${x.o.map((o,k)=>`<div class="opt"><i>${'ABC'[k]}.</i>${o[0]}</div>`).join('')}</div>
+ <div class="rows">${teams.map((t,i)=>`<div class="row"><span class="n tn${i}" contenteditable="true" spellcheck="false" oninput="teams[${i}].n=this.textContent;sc()">${t.n}</span>${[0,1,2].map(k=>`<button class="ab" id="b${d}${i}${k}" onclick="pick(${d},${i},${k})">${'ABC'[k]}</button>`).join('')}</div>`).join('')}</div>
+ <button class="btn" id="rv${d}" disabled onclick="reveal(${d})">RÉVÉLER</button>`;}
+function pick(d,i,k){if(done[d])return;teams[i].c[d]=k;[0,1,2].forEach(j=>$('#b'+d+i+j).classList.toggle('sel',j===k));$('#rv'+d).disabled=teams.some(t=>t.c[d]===undefined)}
+function reveal(d){
+ if(!done[d]){done[d]=true;teams.forEach(t=>t.p+=D[d].o[t.c[d]][2]);sc();}
+ const last=d===2;
+ M(`<h2>CONSÉQUENCES</h2>${teams.map(t=>{const o=D[d].o[t.c[d]];return `<div class="cq"><b>${t.n} · ${'ABC'[t.c[d]]}</b> — ${o[1]} <b>+${o[2]}</b></div>`}).join('')}
+ <button class="btn" onclick="closeM();${last?'result()':'go('+(d+4)+')'}">${last?'RÉSULTAT':'SUITE'}</button>`);}
+function result(){
+ if(teams.length===1){const t=teams[0],r=t.p>=6?'Survivants légendaires':t.p>=3?'Survivants':'Mission échouée';M(`<div style="text-align:center"><div style="font-size:50px">${t.p>=3?'🏆':'💀'}</div><h2 class="win">${t.n}</h2><p class="big">${t.p} points sur 6 · ${r}</p><p class="sub">Annoncez votre score à la classe !</p><button class="btn" onclick="location.reload()">REJOUER</button></div>`);return}
+ const m=Math.max(...teams.map(t=>t.p)),w=teams.filter(t=>t.p===m);
+ const rank=m>=6?'Survivants légendaires':m>=3?'Survivants':'Mission échouée';
+ M(`<div style="text-align:center"><div style="font-size:50px">${m>=3?'🏆':'💀'}</div><h2 class="win">${w.length>1?'ÉGALITÉ !':'ÉQUIPE GAGNANTE'}</h2><h2 style="color:#fff;font-size:40px">${w.map(t=>t.n).join(' & ')}</h2><p class="big">${m} points · ${rank}</p>${teams.map(t=>`<div class="cq">${t.n} : <b>${t.p} pts</b></div>`).join('')}<button class="btn" onclick="location.reload()">REJOUER</button></div>`);}
+const ch=a=>`<div class="chars">${a.map(([e,n])=>`<span>${e}<small>${n}</small></span>`).join('')}</div>`,bu=(n,t)=>`<div class="bub"><b>${n} :</b> ${t}</div>`,LM=[['👧🏽','Léa'],['👦🏾','Malik']];
+const IN=[
+{cap:'MARDI · 8 H 02',bg:'linear-gradient(#1b6ca8,#8fd3ff)',h:ch(LM)+bu('Léa','Quelle belle journée, non ?')},
+{cap:'8 H 04 · ÉRUPTION SOLAIRE',bg:'radial-gradient(circle at 50% 30%,#fff3c0,#ff6b00 45%,#6b0000)',h:'<div class="sunb">☀️</div>'+ch(LM)+bu('Malik','Regarde le soleil… il y a un truc bizarre !')},
+{cap:'8 H 05 · PLUS DE COURANT',bg:'#000',cls:'dark',h:'<div class="sunb" style="font-size:60px;animation:flick 1s infinite">💡</div>'+ch(LM)+bu('Léa','Mon téléphone… plus de réseau !')},
+{cap:'72 HEURES POUR TENIR',bg:'radial-gradient(circle at 50% 120%,#5a0500,#0A0A0F 70%)',h:ch([...LM,['👩🏼‍🔬','Dr Nour']])+bu('Dr Nour','Panne mondiale. Il faut tenir 72 heures. Organisez-vous !')}];
+let _it;function intro(){$('#intro').classList.add('on');let k=0;const st=()=>{if(k>=IN.length)return endIntro();const s=IN[k++];$('#intro').style.background=s.bg;$('#icap').textContent=s.cap;$('#ic').className=s.cls||'';$('#ic').innerHTML=s.h;_it=setTimeout(st,k===IN.length?4800:3600)};st()}
+function endIntro(){clearTimeout(_it);$('#intro').classList.remove('on');go(1)}
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function rk(){M(`<h2>🏆 CLASSEMENT</h2><p class="sub" style="margin:0 0 8px">Nom de l’équipe + score affiché sur son téléphone.</p>${[0,1,2,3].map(i=>`<div style="display:flex;gap:8px;margin:6px 0"><input class="ri n rkn" maxlength="20" placeholder="Équipe ${i+1}"><select class="ri rks">${[0,1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select></div>`).join('')}<button class="btn" onclick="rkGo()">ANNONCER</button>`)}
+function rkGo(){const n=[...document.querySelectorAll('.rkn')],s=[...document.querySelectorAll('.rks')];
+ const L=n.map((e,i)=>({n:e.value.trim()||'Équipe '+(i+1),p:+s[i].value})).sort((a,b)=>b.p-a.p);const m=L[0].p,w=L.filter(t=>t.p===m);
+ M(`<div style="text-align:center"><h2>CLASSEMENT FINAL</h2><div id="rl"></div><div id="wn"></div></div>`);
+ [...L].reverse().forEach((t,k)=>setTimeout(()=>{const r=1+L.filter(x=>x.p>t.p).length;$('#rl').insertAdjacentHTML('afterbegin',`<div class="cq" style="animation:in .5s"><b>${['','🥇','🥈','🥉'][r]||r+'.'} ${esc(t.n)}</b> — ${t.p} pts</div>`)},900*(k+1)));
+ setTimeout(()=>{$('#wn').innerHTML=`<h2 class="win">${w.length>1?'ÉGALITÉ !':'ÉQUIPE GAGNANTE'}</h2><h2 style="color:#fff;font-size:38px">${w.map(t=>esc(t.n)).join(' &amp; ')}</h2><button class="btn" onclick="rk()">REFAIRE</button> <button class="btn" onclick="closeM()">FERMER</button>`},900*(L.length+1))}
+[0,1,2].forEach(build);sc();go(0);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+</script></body></html>
